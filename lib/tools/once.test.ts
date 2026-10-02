@@ -66,3 +66,25 @@ test("registers listeners only once on typed event emitters", () => {
   typedEventEmitter.dispatchEvent({ type: "B", value: 1 });
   expect(RESULT).toBe(4);
 });
+
+test("registers listeners only once per target on iterables of targets", () => {
+  const eventEmitter = new EventEmitter<{ A: boolean }>();
+  const otherEventEmitter = new EventEmitter<{ A: boolean }>();
+  const RESULT: boolean[] = [];
+  const listener = (event: boolean) => {
+    RESULT.push(event);
+  };
+
+  once([eventEmitter, otherEventEmitter], "A", listener);
+  eventEmitter.dispatchEvent("A", true);
+  eventEmitter.dispatchEvent("A", true);
+  otherEventEmitter.dispatchEvent("A", false);
+  otherEventEmitter.dispatchEvent("A", false);
+  expect(RESULT).toEqual([true, false]);
+
+  const off = once(new Set([eventEmitter, otherEventEmitter]), "A")(listener);
+  eventEmitter.dispatchEvent("A", true);
+  off();
+  otherEventEmitter.dispatchEvent("A", false);
+  expect(RESULT).toEqual([true, false, true]);
+});
