@@ -12,7 +12,7 @@ export function reduceStatusList(
   if (statusList.length === 0) {
     return "idle";
   }
-  const templateStatus = statusList[0];
+  const templateStatus = statusList[0]!;
   if (statusList.every((status) => status === templateStatus)) {
     return templateStatus;
   }

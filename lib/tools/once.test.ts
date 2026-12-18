@@ -1,7 +1,6 @@
 import { expect, test } from "vitest";
 
 import { EventEmitter, TypedEventEmitter } from "../classes.js";
-
 import { once } from "./once.js";
 
 const EVENT_EMITTER = new EventEmitter<{

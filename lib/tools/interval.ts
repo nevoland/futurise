@@ -35,7 +35,7 @@ export function interval(
     const callbackList: ListenerTimer[] = [];
     const clear = interval(duration, () => {
       for (let i = 0; i < callbackList.length; i++) {
-        callbackList[i]();
+        callbackList[i]!();
       }
     });
     let cleared = false;
