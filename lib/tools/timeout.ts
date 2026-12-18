@@ -36,7 +36,7 @@ export function timeout(
     const callbackList: ListenerTimer[] = [];
     const clear = timeout(duration, () => {
       for (let i = 0; i < callbackList.length; i++) {
-        callbackList[i]();
+        callbackList[i]!();
       }
     });
     return (callback) => {

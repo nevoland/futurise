@@ -1,6 +1,8 @@
 {
   "compilerOptions": {
     "noEmit": false,
+    "types": [],
+    "rootDir": "./lib",
     "outDir": "./dist",
     "sourceMap": true,
     "declaration": true,

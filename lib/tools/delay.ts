@@ -1,5 +1,4 @@
 import type { DelayOptions, DelayedFunction, Unregister } from "../types.js";
-
 import { timeout } from "./timeout.js";
 
 /**

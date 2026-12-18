@@ -1,6 +1,5 @@
 import { getGlobal } from "../dependencies.js";
 import type { Unregister } from "../types.js";
-
 import { on } from "./on.js";
 
 /**

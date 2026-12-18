@@ -1,7 +1,6 @@
 import { expect, test } from "vitest";
 
 import { getGlobal } from "../dependencies.js";
-
 import { sleep } from "./sleep.js";
 
 const { setTimeout, AbortSignal } = getGlobal();
@@ -18,11 +17,11 @@ test("handles abortions", async () => {
   await expect(async () => {
     setTimeout(() => controller.abort(), 100);
     await sleep(1000, controller.signal);
-  }).rejects.toThrowError();
+  }).rejects.toThrowError("This operation was aborted");
 });
 
 test("handles already aborted abortions", async () => {
   await expect(async () => {
     await sleep(1000, AbortSignal.abort());
-  }).rejects.toThrowError();
+  }).rejects.toThrowError("This operation was aborted");
 });

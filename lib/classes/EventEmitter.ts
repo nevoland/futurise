@@ -70,7 +70,7 @@ export class EventEmitter<E extends EventMap> {
     }
     const { length } = listeners;
     for (let i = 0; i < length; i++) {
-      listeners[i](event);
+      listeners[i]!(event);
     }
   }
 }

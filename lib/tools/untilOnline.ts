@@ -1,5 +1,4 @@
 import { getGlobal } from "../dependencies.js";
-
 import { on } from "./on.js";
 import { until } from "./until.js";
 
