@@ -10,11 +10,11 @@ import type {
 import type { TypedEvent } from "../types/TypedEvent";
 
 /**
- * Listens for `event` on `target`, calling `listener(event)` at each incoming `event`. The provided `options` are identical to those provided to `addEventListener`.
- * Returns a function that removes the `listener` from the `target` for the specified `event`.
+ * Listens for events named `eventName` on `target`, calling `listener(event)` at each incoming event. The provided `options` are identical to those provided to `addEventListener`.
+ * Returns a function that removes the `listener` from the `target` for the specified `eventName`.
  *
  * @param target The target on which to listen for the event.
- * @param event The event name to listen for.
+ * @param eventName The event name to listen for.
  * @param listener The listener callback.
  * @param options Options to pass to the listener.
  * @returns A function that removes the `listener`.
@@ -66,7 +66,7 @@ function on<E>(
   options?: ListenerOptions,
 ): Unregister;
 /**
- * Returns a function that registers a `listener` with optional `options` for a given `event` on the provided `target`.
+ * Returns a function that registers a `listener` with optional `options` for events named `eventName` on the provided `target`.
  *
  * @example
  * ```typescript
@@ -78,7 +78,7 @@ function on<E>(
  * ```
  *
  * @param target The target on which to listen for the event.
- * @param event The event name to listen for.
+ * @param eventName The event name to listen for.
  * @returns Function that registers a `listener` with optional `options`.
  */
 function on<K extends keyof HTMLElementEventMap>(

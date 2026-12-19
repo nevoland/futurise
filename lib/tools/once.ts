@@ -9,11 +9,11 @@ import type {
 import type { TypedEvent } from "../types/TypedEvent";
 
 /**
- * Listens for `event` on `target`, calling `listener(event)` at the first occuring `event`. The `listener` is then unregistered upon the first occurence. The provided `options` are identical to those provided to `addEventListener`.
- * Returns a function that removes the `listener` from the `target` for the specified `event`.
+ * Listens for events named `eventName` on `target`, calling `listener(event)` at the first one, then unregistering the `listener`. The provided `options` are identical to those provided to `addEventListener`.
+ * Returns a function that removes the `listener` from the `target` for the specified `eventName`.
  *
  * @param target The target on which to listen for the event.
- * @param event The event name to listen for.
+ * @param eventName The event name to listen for.
  * @param listener The listener callback.
  * @param options Options to pass to the listener.
  * @returns A function that removes the `listener`.
@@ -28,6 +28,18 @@ function once<K extends keyof DocumentEventMap>(
   target: Document,
   eventName: K,
   listener: Listener<DocumentEventMap[K]>,
+  options?: ListenerOptions,
+): Unregister;
+function once<K extends keyof MediaQueryListEventMap>(
+  target: MediaQueryList,
+  eventName: K,
+  listener: Listener<MediaQueryListEventMap[K]>,
+  options?: ListenerOptions,
+): Unregister;
+function once<K extends keyof MediaRecorderEventMap>(
+  target: MediaRecorder,
+  eventName: K,
+  listener: Listener<MediaRecorderEventMap[K]>,
   options?: ListenerOptions,
 ): Unregister;
 function once<K extends keyof WorkerEventMap>(
@@ -53,11 +65,11 @@ function once<E>(
   options?: ListenerOptions,
 ): Unregister;
 /**
- * Returns a function that registers a `listener` with optional `options` for a given `event` on the provided `target`. The `listener` is then unregistered upon the first occurence of the `event`.
+ * Returns a function that registers a `listener` with optional `options` for events named `eventName` on the provided `target`. The `listener` is then unregistered upon the first event.
  *
  * @example
  * ```typescript
- * const register = on(element, "click");
+ * const register = once(element, "click");
  * // Start listening
  * const off = register(callback);
  * // Stop listening
@@ -65,7 +77,7 @@ function once<E>(
  * ```
  *
  * @param target The target on which to listen for the event.
- * @param event The event name to listen for.
+ * @param eventName The event name to listen for.
  * @returns Function that registers a `listener` with optional `options`.
  */
 function once<K extends keyof HTMLElementEventMap>(
@@ -76,6 +88,14 @@ function once<K extends keyof DocumentEventMap>(
   target: Document,
   eventName: K,
 ): Register<Listener<DocumentEventMap[K]>, ListenerOptions>;
+function once<K extends keyof MediaQueryListEventMap>(
+  target: MediaQueryList,
+  eventName: K,
+): Register<Listener<MediaQueryListEventMap[K]>, ListenerOptions>;
+function once<K extends keyof MediaRecorderEventMap>(
+  target: MediaRecorder,
+  eventName: K,
+): Register<Listener<MediaRecorderEventMap[K]>, ListenerOptions>;
 function once<K extends keyof WorkerEventMap>(
   target: Worker,
   eventName: K,

@@ -6,7 +6,7 @@ import type { Listener, Register } from "../types";
  *
  * @param register Function that registers a listener for the event to catch.
  * @param signal Optional signal parameter on which the `abort` event will be listened to.
- * @param sentinel Optional sentinel function that validates an `event` occurence.
+ * @param sentinel Optional sentinel function that validates an `event` occurrence.
  * @returns A promise that resolves to the `event`.
  */
 export function until<E = Event>(

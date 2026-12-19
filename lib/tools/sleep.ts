@@ -7,7 +7,7 @@ import { until } from "./until.js";
  *
  * @param duration Sleep duration in milliseconds.
  * @param signal Optional signal parameter on which the `abort` event will be listened to.
- * @returns
+ * @returns A promise that resolves to `undefined` once the `duration` elapsed, or rejects with `signal.reason` if the `signal` aborts first.
  */
 export function sleep(duration: number, signal?: AbortSignal) {
   return until(timeout(duration), signal);
