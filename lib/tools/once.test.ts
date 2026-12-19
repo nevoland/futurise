@@ -65,3 +65,16 @@ test("registers listeners only once on typed event emitters", () => {
   typedEventEmitter.dispatchEvent({ type: "B", value: 1 });
   expect(RESULT).toBe(4);
 });
+
+test("calls the other listeners of the event", () => {
+  const emitter = new EventEmitter<{ A: boolean }>();
+  const callList: string[] = [];
+
+  once(emitter, "A", (event) => callList.push(`once ${event}`));
+  emitter.addEventListener("A", (event) => callList.push(`other ${event}`));
+
+  emitter.dispatchEvent("A", true);
+  emitter.dispatchEvent("A", false);
+
+  expect(callList).toEqual(["once true", "other true", "other false"]);
+});
