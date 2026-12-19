@@ -21,7 +21,7 @@ const {
 export function interval(duration: number, callback: ListenerTimer): Unregister;
 /**
  * Returns a function that registers a `callback` to be called at least every `duration` milliseconds.
- * If the `duration` is `0`, if uses `requestAnimationFrame` if available.
+ * If the `duration` is `0`, it uses `requestAnimationFrame` if available.
  * The interval is set during this call.
  *
  * @param duration Minimum duration of each interval in milliseconds.

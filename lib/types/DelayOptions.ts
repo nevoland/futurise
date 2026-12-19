@@ -1,6 +1,6 @@
 export type DelayOptions = {
   /**
-   * Whether the callable should be invoked immediately at the begining of the duration timeout.
+   * Whether the callable should be invoked immediately at the beginning of the duration timeout.
    */
   immediate?: boolean;
   /**
