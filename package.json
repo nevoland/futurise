@@ -2,7 +2,7 @@
   "name": "futurise",
   "private": true,
   "version": "0.0.0",
-  "description": "Helpers for things that happen in the future.",
+  "description": "🔮 Helpers for things that happen in the future.",
   "keywords": [
     "asynchronous",
     "timer",
