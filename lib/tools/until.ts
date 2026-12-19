@@ -25,22 +25,26 @@ export function until<E>(
   sentinel?: ((event: E) => boolean) | (() => boolean),
 ): Promise<E> {
   return new Promise((resolve, reject) => {
+    const abort = () => {
+      clear();
+      reject(signal?.reason);
+    };
     const clear = register((event?: E) => {
       if (sentinel !== undefined && !sentinel(event!)) {
         return;
       }
       clear();
+      signal?.removeEventListener("abort", abort);
       resolve(event!);
     });
-    if (signal !== undefined) {
-      if (signal.aborted) {
-        clear();
-        reject(signal.reason);
-      }
-      signal.addEventListener("abort", () => {
-        clear();
-        reject(signal.reason);
-      });
+    if (signal === undefined) {
+      return;
     }
+    if (signal.aborted) {
+      // Registers before unregistering, so that what `register` set up, such as the timer of `timeout(duration)`, is released
+      abort();
+      return;
+    }
+    signal.addEventListener("abort", abort, { once: true });
   });
 }

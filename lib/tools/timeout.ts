@@ -1,3 +1,4 @@
+import { EventEmitter } from "../classes.js";
 import { getGlobal } from "../dependencies.js";
 import type { ListenerTimer, Register, Unregister } from "../types";
 
@@ -25,7 +26,7 @@ export function timeout(duration: number, callback: ListenerTimer): Unregister;
  * The timer is set during this call.
  *
  * @param duration Timeout duration in milliseconds.
- * @returns Function that registers a callback to call after the `duration` elapsed, and returns a function that unregisters it. If the latter function unregisters the last callback, it clears the timeout.
+ * @returns Function that registers a callback to call after the `duration` elapsed, and returns a function that unregisters it, and does nothing when called again. If the latter function unregisters the last callback, it clears the timeout.
  */
 export function timeout(duration: number): Register<ListenerTimer, undefined>;
 export function timeout(
@@ -33,17 +34,20 @@ export function timeout(
   callback?: ListenerTimer,
 ): Unregister | Register<ListenerTimer, undefined> {
   if (callback === undefined) {
-    const callbackList: ListenerTimer[] = [];
+    const emitter = new EventEmitter<{ elapse: undefined }>();
     const clear = timeout(duration, () => {
-      for (let i = 0; i < callbackList.length; i++) {
-        callbackList[i]!();
-      }
+      emitter.dispatchEvent("elapse", undefined);
     });
     return (callback) => {
-      callbackList.push(callback);
+      emitter.addEventListener("elapse", callback);
+      let registered = true;
       return () => {
-        callbackList.splice(callbackList.indexOf(callback), 1);
-        if (callbackList.length === 0) {
+        if (!registered) {
+          return;
+        }
+        registered = false;
+        emitter.removeEventListener("elapse", callback);
+        if (!emitter.hasListeners("elapse")) {
           clear();
         }
       };
