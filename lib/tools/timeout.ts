@@ -1,4 +1,5 @@
 import { EventEmitter } from "../classes.js";
+import { MAX_TIMEOUT } from "../constants/MAX_TIMEOUT.js";
 import { getGlobal } from "../dependencies.js";
 import type { ListenerTimer, Register, Unregister } from "../types";
 
@@ -8,8 +9,6 @@ const {
   requestAnimationFrame,
   cancelAnimationFrame,
 } = getGlobal();
-
-const MAX_TIMEOUT = 2147483647;
 
 /**
  * Calls `callback` after at least `duration` milliseconds. Returns a function that cancels the future call of `callback`, if not already called.
