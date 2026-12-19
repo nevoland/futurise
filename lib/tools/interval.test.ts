@@ -2,19 +2,23 @@ import { expect, test } from "vitest";
 
 import { interval } from "./interval.js";
 import { sleep } from "./sleep.js";
+import { until } from "./until.js";
 
 const DURATION = 50;
 
 test("calls a callback at each interval until cleared", async () => {
   let count = 0;
-  const clear = interval(DURATION, () => {
-    count++;
+  let clear = () => {};
+  // Waits for ticks rather than for a duration, since each tick is scheduled from when the previous one ran
+  await new Promise<void>((resolve) => {
+    clear = interval(DURATION, () => {
+      count++;
+      if (count === 2) {
+        resolve();
+      }
+    });
   });
-
-  await sleep(DURATION * 2.5);
   clear();
-
-  expect(count).toBe(2);
 
   await sleep(DURATION * 2);
 
@@ -28,7 +32,7 @@ test("registers callbacks that can be unregistered", async () => {
   const unregisterSecond = register(() => (result |= 0b10));
   unregisterSecond();
 
-  await sleep(DURATION * 1.5);
+  await until(register);
   unregisterFirst();
 
   expect(result).toBe(0b01);
@@ -52,7 +56,7 @@ test("unregisters a callback only once", async () => {
   unregisterFirst();
   unregisterFirst();
 
-  await sleep(DURATION * 1.5);
+  await until(register);
   unregisterSecond();
   unregisterThird();
 
@@ -68,7 +72,8 @@ test("calls the remaining callbacks when a callback unregisters itself", async (
   });
   const unregisterSecond = register(() => resultList.push("second"));
 
-  await sleep(DURATION * 2.5);
+  await until(register);
+  await until(register);
   unregisterSecond();
 
   expect(resultList).toEqual(["first", "second", "second"]);
