@@ -30,6 +30,18 @@ function once<K extends keyof DocumentEventMap>(
   listener: Listener<DocumentEventMap[K]>,
   options?: ListenerOptions,
 ): Unregister;
+function once<K extends keyof MediaQueryListEventMap>(
+  target: MediaQueryList,
+  eventName: K,
+  listener: Listener<MediaQueryListEventMap[K]>,
+  options?: ListenerOptions,
+): Unregister;
+function once<K extends keyof MediaRecorderEventMap>(
+  target: MediaRecorder,
+  eventName: K,
+  listener: Listener<MediaRecorderEventMap[K]>,
+  options?: ListenerOptions,
+): Unregister;
 function once<K extends keyof WorkerEventMap>(
   target: Worker,
   eventName: K,
@@ -76,6 +88,14 @@ function once<K extends keyof DocumentEventMap>(
   target: Document,
   eventName: K,
 ): Register<Listener<DocumentEventMap[K]>, ListenerOptions>;
+function once<K extends keyof MediaQueryListEventMap>(
+  target: MediaQueryList,
+  eventName: K,
+): Register<Listener<MediaQueryListEventMap[K]>, ListenerOptions>;
+function once<K extends keyof MediaRecorderEventMap>(
+  target: MediaRecorder,
+  eventName: K,
+): Register<Listener<MediaRecorderEventMap[K]>, ListenerOptions>;
 function once<K extends keyof WorkerEventMap>(
   target: Worker,
   eventName: K,
