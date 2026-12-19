@@ -1,3 +1,4 @@
+import { EventEmitter } from "../classes.js";
 import { MAX_TIMEOUT } from "../constants/MAX_TIMEOUT.js";
 import { getGlobal } from "../dependencies.js";
 import type { ListenerTimer, Register, Unregister } from "../types";
@@ -24,7 +25,7 @@ export function interval(duration: number, callback: ListenerTimer): Unregister;
  * The interval is set during this call.
  *
  * @param duration Minimum duration of each interval in milliseconds.
- * @returns Function that registers a callback to call at each elapsed interval, and returns a function that unregisters it. If the latter function unregisters the last callback, it clears the interval. When registering a callback on a cleared interval, throws an `Error` exception.
+ * @returns Function that registers a callback to call at each elapsed interval, and returns a function that unregisters it, and does nothing when called again. If the latter function unregisters the last callback, it clears the interval. When registering a callback on a cleared interval, throws an `Error` exception.
  */
 export function interval(duration: number): Register<ListenerTimer, undefined>;
 export function interval(
@@ -32,21 +33,24 @@ export function interval(
   callback?: ListenerTimer,
 ): Unregister | Register<ListenerTimer, undefined> {
   if (callback === undefined) {
-    const callbackList: ListenerTimer[] = [];
+    const emitter = new EventEmitter<{ elapse: undefined }>();
     const clear = interval(duration, () => {
-      for (let i = 0; i < callbackList.length; i++) {
-        callbackList[i]!();
-      }
+      emitter.dispatchEvent("elapse", undefined);
     });
     let cleared = false;
     return (callback) => {
       if (cleared) {
         throw new Error("Cannot register a callback to a cleared interval.");
       }
-      callbackList.push(callback);
+      emitter.addEventListener("elapse", callback);
+      let registered = true;
       return () => {
-        callbackList.splice(callbackList.indexOf(callback), 1);
-        if (callbackList.length === 0) {
+        if (!registered) {
+          return;
+        }
+        registered = false;
+        emitter.removeEventListener("elapse", callback);
+        if (!emitter.hasListeners("elapse")) {
           cleared = true;
           clear();
         }
