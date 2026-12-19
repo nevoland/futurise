@@ -86,6 +86,8 @@ emitter.addEventListener("A", listener);
 emitter.removeEventListener("A", listener);
 ```
 
+Like with `EventTarget`, a dispatch calls the listeners registered when it starts, skipping those removed before their turn. A listener that throws does not prevent the others from being called: the dispatch throws the first error once they all were.
+
 ### Register a listener
 
 Use `on` to register a listener on an `element` or any object that has the `addEventListener` and `removeEventListener` methods of the `EventTarget` interface:
